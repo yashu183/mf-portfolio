@@ -227,7 +227,7 @@ To change the demo portfolio, edit `server/demoConfig.json` (same format as `por
 - Attempts are limited to 10 per IP every 15 minutes.
 - It's a shared PIN, not an emailed one-time code.
 
-In production use HTTPS and set `ALLOWED_ORIGINS` to the frontend's origin. Serve the frontend and API from the same site (ideally proxy `/api` under the frontend), since the cookie is `SameSite=Strict`. Behind a reverse proxy, set Express's trusted-proxy setting so the per-IP limit sees real client addresses.
+In production use HTTPS and set `ALLOWED_ORIGINS` to the frontend's origin. Serve the frontend and API from the same site (ideally proxy `/api` under the frontend), since the cookie is `SameSite=Strict`. Behind a reverse proxy, set `TRUST_PROXY` so the per-IP limit sees real client addresses. It defaults to `loopback`, which fits nginx or cloudflared on the same machine. Use a hop count such as `1` or the proxy's address when it runs elsewhere, and `false` when nothing sits in front of the API.
 
 ## Using the app
 

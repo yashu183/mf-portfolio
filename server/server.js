@@ -18,6 +18,16 @@ const entryRoutes = require('./routes/entries');
 
 const app = express();
 
+// Which proxies may set X-Forwarded-For, so req.ip (and the per-IP rate limits) see the real client and not the
+// proxy. The default trusts only a proxy on this machine (nginx, cloudflared). Set TRUST_PROXY to a hop count
+// (e.g. 1), an address or subnet list, or "false" when the API is reached directly.
+const trustProxy = process.env.TRUST_PROXY?.trim() || 'loopback';
+app.set('trust proxy',
+    /^\d+$/.test(trustProxy) ? Number(trustProxy)
+        : trustProxy === 'true' ? true
+            : trustProxy === 'false' ? false
+                : trustProxy);
+
 app.use(cors({
     origin: process.env.ALLOWED_ORIGINS?.split(',') || [
         'http://localhost:3000',
